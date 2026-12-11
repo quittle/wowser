@@ -50,12 +50,3 @@ jobs:
         run: cargo fmt --all -- --check
       - name: Generate Docs
         run: RUSTDOCFLAGS="-Dwarnings" cargo doc --all
-
-  automerge:
-    needs: build
-    runs-on: ubuntu-latest
-    if: ${{ github.actor == 'dependabot[bot]' }}
-    steps:
-      - uses: fastify/github-action-merge-dependabot@v3.2.0 
-        with:
-          github-token: ${{secrets.DEPENDABOT_PAT}}

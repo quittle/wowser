@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
       - name: Install Dependencies
         run: |
           rustup component add rustfmt
@@ -42,7 +42,7 @@ jobs:
         run: xvfb-run cargo test --all
       - name: Upload test logs on fail
         if: ${{ failure() }}
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v7
         with:
           name: Test logs
           path: /tmp/wowser-test

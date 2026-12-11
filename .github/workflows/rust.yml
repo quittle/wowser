@@ -21,6 +21,7 @@ jobs:
         run: |
           rustup component add rustfmt
           rustup component add clippy
+          sudo apt-get update
           sudo apt-get install \
             clang \
             cmake \

@@ -3,7 +3,7 @@ use std::env;
 use std::path::Path;
 
 const URL: &str = "https://github.com/glfw/glfw.git";
-const TAG: &str = "3.3.4";
+const TAG: &str = "3.5.1";
 
 fn checkout_glfw(dir: &Path) {
     let repo = if !dir.exists() {
@@ -20,6 +20,7 @@ fn checkout_glfw(dir: &Path) {
 fn build_glfw(dir: &Path) {
     cmake::Config::new(dir)
         .define("BUILD_SHARED_LIBS", "OFF")
+        .define("GLFW_BUILD_WAYLAND", "OFF")
         .build();
 }
 

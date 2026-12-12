@@ -20,7 +20,7 @@ cmake = "*"
 fancy-regex = "*"
 futures = "*"
 futures-util = "*"
-git2 = "*"
+git2 = { version = "*", features = ["https"] }
 libc = "*"
 lazy_static = "*"
 quote = "*"

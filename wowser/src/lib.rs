@@ -1,3 +1,26 @@
+#![allow(
+    dead_code,
+    mismatched_lifetime_syntaxes,
+    unreachable_code,
+    unused_assignments,
+    unused_imports,
+    unused_mut,
+    unused_parens,
+    clippy::byte_char_slices,
+    clippy::chunks_exact_to_as_chunks,
+    clippy::get_first,
+    clippy::manual_is_multiple_of,
+    clippy::manual_repeat_n,
+    clippy::non_canonical_partial_ord_impl,
+    clippy::ptr_eq,
+    clippy::question_mark,
+    clippy::suspicious_open_options,
+    clippy::to_string_trait_impl,
+    clippy::unnecessary_fallible_conversions,
+    clippy::useless_borrows_in_formatting,
+    clippy::useless_nonzero_new_unchecked
+)]
+
 extern crate wowser_glfw;
 
 /// See util::logging::log for more details

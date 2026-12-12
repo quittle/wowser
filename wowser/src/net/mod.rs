@@ -32,8 +32,8 @@ mod tests {
             "",
         ));
         let response = futures::executor::block_on(request.head()).expect("request failed");
-        let content_length = assert_example_com_prelude_ret_content_length(&response);
-        assert!(content_length > 100);
+        assert_example_com_prelude(&response);
+        assert_eq!(response.headers.get("transfer-encoding"), None);
         assert_eq!(Vec::new() as Vec<u8>, response.body);
     }
 
@@ -49,17 +49,19 @@ mod tests {
         ));
         let response = futures::executor::block_on(request.get()).expect("request failed");
 
-        assert_eq!(response.headers.get("vary"), Some("Accept-Encoding".into()));
+        assert_eq!(
+            response.headers.get("transfer-encoding"),
+            Some("chunked".into())
+        );
 
-        let content_length = assert_example_com_prelude_ret_content_length(&response);
-        assert_eq!(content_length, response.body.len());
-        assert!(response.body.len() > 100);
+        assert_example_com_prelude(&response);
+        assert_eq!(577, response.body.len());
         let body = std::str::from_utf8(&response.body).expect("Invalid reponse body");
-        assert!(body.contains("<h1>Example Domain</h1>"));
+        assert!(body.contains("<title>Example Domain</title>"));
         assert_eq!(include_str!("test_data/example_com.html"), body);
     }
 
-    fn assert_example_com_prelude_ret_content_length(response: &HttpResponse) -> usize {
+    fn assert_example_com_prelude(response: &HttpResponse) {
         assert_eq!(
             response.status,
             HttpStatus {
@@ -69,18 +71,28 @@ mod tests {
             }
         );
 
-        assert!(response.headers.get("date").is_some());
-        assert!(response.headers.get("expires").is_some());
-        assert!(response.headers.get("etag").is_some());
-        assert!(response.headers.get("cache-control").is_some());
-        let content_length = response
-            .headers
-            .get("content-length")
-            .expect("Content-Length required");
+        assert_eq!(
+            response.headers.get("content-type"),
+            Some("text/html; charset=utf-8".into())
+        );
+        assert_eq!(response.headers.get("server"), Some("cloudflare".into()));
+        assert_eq!(response.headers.get("allow"), Some("GET, HEAD".into()));
+        assert_eq!(response.headers.get("accept-ranges"), Some("bytes".into()));
+        assert_eq!(
+            response.headers.get("alt-svc"),
+            Some("h3=\":443\"; ma=86400".into())
+        );
 
-        content_length
-            .trim()
-            .parse::<usize>()
-            .unwrap_or_else(|_| panic!("Invalid content length: {content_length}"))
+        assert!(response.headers.get("date").is_some());
+        assert!(response.headers.get("last-modified").is_some());
+        assert!(response.headers.get("age").is_some());
+        assert!(response.headers.get("cf-ray").is_some());
+        assert!(response.headers.get("cf-cache-status").is_some());
+
+        assert_eq!(response.headers.get("content-length"), None);
+        assert_eq!(response.headers.get("expires"), None);
+        assert_eq!(response.headers.get("etag"), None);
+        assert_eq!(response.headers.get("cache-control"), None);
+        assert_eq!(response.headers.get("vary"), None);
     }
 }

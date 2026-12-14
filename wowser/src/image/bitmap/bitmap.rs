@@ -170,7 +170,7 @@ fn get_24bit_pixels(bytes: &[u8], width: i32, height: i32) -> Result<Vec<Color>,
             byte_offset += 3;
         }
         // Each row is padded to a multiple of 4 bytes
-        if byte_offset % 4 != 0 {
+        if !byte_offset.is_multiple_of(4) {
             byte_offset += 4 - (byte_offset % 4);
         }
     }
@@ -193,7 +193,7 @@ fn get_pixels(
                 pixels.push(colors[color_offset as usize]);
                 byte_offset += 1;
             } else if bits_per_pixel == 4 {
-                let byte_offset = if x % 2 == 0 {
+                let byte_offset = if x.is_multiple_of(2) {
                     U4BitOffset::Zero
                 } else {
                     byte_offset += 1;

@@ -67,7 +67,7 @@ pub fn string_to_bytes(s: &str) -> Result<Vec<u8>, String> {
     let normalized_string = s
         .replace(|c: char| c.is_whitespace(), "")
         .to_ascii_lowercase();
-    if normalized_string.len() % 2 != 0 {
+    if !normalized_string.len().is_multiple_of(2) {
         return Err("Even number of characters required".to_string());
     }
     let mut ret = vec![];

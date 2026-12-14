@@ -153,7 +153,7 @@ fn scale_bitmap(
             }
         }
     }
-    debug_assert!(ret.len() % new_byte_width == 0);
+    debug_assert!(ret.len().is_multiple_of(new_byte_width));
     (ret, new_byte_width, scaling_ratio)
 }
 

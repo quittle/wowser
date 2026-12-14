@@ -91,7 +91,7 @@ impl Font for Ttf {
         for x in 0..funits_per_axis {
             for y in 0..funits_per_axis {
                 let transitions = compute_transitions_counts(x, y, vec![]);
-                if transitions % 2 == 0 {
+                if transitions.is_multiple_of(2) {
                     bits.push(false);
                 } else {
                     bits.push(true);

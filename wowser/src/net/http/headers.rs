@@ -4,7 +4,7 @@ use super::{HttpHeader, HttpStatus};
 
 pub fn parse_status_headers(vec: &[u8]) -> Option<(HttpStatus, Vec<HttpHeader>, &[u8])> {
     let headers = vec_window_split(vec, SINGLE_NEWLINE_BYTES);
-    let first_line_bytes = headers.get(0)?;
+    let first_line_bytes = headers.first()?;
     let first_line = std::str::from_utf8(first_line_bytes).ok()?;
     let mut parts = first_line.splitn(3, ' ');
     let http_version = parts.next()?.to_owned();

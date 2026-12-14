@@ -66,7 +66,7 @@ impl Parser {
         tokens: &'a [ParsedToken<'a, R::Token>],
         root_rule: &'b R,
     ) -> Result<ParserResult<'a, R>, &'static str> {
-        let first_token = tokens.get(0).ok_or("No tokens left")?;
+        let first_token = tokens.first().ok_or("No tokens left")?;
 
         for child_rule_type in root_rule.children().iter() {
             let result = match child_rule_type {

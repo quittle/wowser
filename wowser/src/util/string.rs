@@ -75,15 +75,9 @@ pub fn string_to_bytes(s: &str) -> Result<Vec<u8>, String> {
         let chars: Vec<char> = normalized_string.get(i..i + 2).expect("").chars().collect();
         let a = chars.first().expect("").hex_to_byte();
         let b = chars.get(1).expect("").hex_to_byte();
-        match a {
-            Ok(a) => match b {
-                Ok(b) => {
-                    ret.push(a << 4 | b);
-                }
-                Err(e) => return Err(e),
-            },
-            Err(e) => return Err(e),
-        }
+        let a = a?;
+        let b = b?;
+        ret.push(a << 4 | b);
     }
     Ok(ret)
 }

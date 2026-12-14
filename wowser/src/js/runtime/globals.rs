@@ -29,7 +29,7 @@ fn add_global_function(
 
 fn js_atob(this: JsValueNode, args: &[JsValueNode]) -> JsFunctionResult {
     let node_graph = this.get_node_graph();
-    match args.get(0) {
+    match args.first() {
         Some(value) => {
             if let Some(decoded) = value.map_value(|v| v.to_string().base64_decode()) {
                 if let Ok(decoded_string) = std::str::from_utf8(&decoded) {
@@ -44,7 +44,7 @@ fn js_atob(this: JsValueNode, args: &[JsValueNode]) -> JsFunctionResult {
 
 fn js_btoa(this: JsValueNode, args: &[JsValueNode]) -> JsFunctionResult {
     let node_graph = this.get_node_graph();
-    match args.get(0) {
+    match args.first() {
         Some(value) => Ok(JsValue::string_rc(
             &node_graph,
             value.map_value(|v| v.to_string().base64_encode()),

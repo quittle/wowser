@@ -8,7 +8,6 @@
     clippy::manual_is_multiple_of,
     clippy::to_string_trait_impl,
     clippy::unnecessary_fallible_conversions,
-    clippy::useless_borrows_in_formatting,
     clippy::useless_nonzero_new_unchecked
 )]
 

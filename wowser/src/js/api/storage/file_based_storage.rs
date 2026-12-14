@@ -16,6 +16,7 @@ impl FileBasedStorage {
             .read(true)
             .write(true)
             .create(true)
+            .truncate(false)
             .open(path)?;
 
         let mut memory = InMemoryStorage::default();

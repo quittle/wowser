@@ -45,7 +45,7 @@ pub fn get_member_from_prototype_chain(
             }
 
             let object_prototype = closure_context.global_prototypes.object.get_ref();
-            if o as *const JsValue != object_prototype as *const JsValue {
+            if !std::ptr::eq(o, object_prototype) {
                 return get_member_from_prototype_chain(object_prototype, member, closure_context);
             }
             JsValue::undefined_rc(nodes_graph)

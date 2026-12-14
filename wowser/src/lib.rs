@@ -11,7 +11,6 @@
     clippy::manual_is_multiple_of,
     clippy::manual_repeat_n,
     clippy::non_canonical_partial_ord_impl,
-    clippy::ptr_eq,
     clippy::question_mark,
     clippy::suspicious_open_options,
     clippy::to_string_trait_impl,

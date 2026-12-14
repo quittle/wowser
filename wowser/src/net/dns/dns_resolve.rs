@@ -171,7 +171,7 @@ pub fn compute_domain(message: &[u8], offset: usize) -> Result<(String, usize), 
         let len = first_byte as usize;
         let cur_value = u8_to_str(&message[offset + 1..(offset + 1 + len)])?;
         let rest = compute_domain(message, offset + 1 + len)?;
-        let value = format!("{cur_value}.{}", &rest.0);
+        let value = format!("{cur_value}.{}", rest.0);
 
         Ok((value, rest.1))
     } else {

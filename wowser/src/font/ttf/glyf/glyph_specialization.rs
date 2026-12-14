@@ -38,17 +38,17 @@ impl GlyphSpecialization {
         let instruction_length = u16::from_be_bytes([bytes[offset], bytes[offset + 1]]);
         offset += 2;
 
-        let instruction_length_usize = usize::try_from(instruction_length)?;
+        let instruction_length_usize = usize::from(instruction_length);
 
         let instructions = bytes[offset..offset + instruction_length_usize].into();
         offset += instruction_length_usize;
 
-        let num_of_points = usize::try_from(
+        let num_of_points = usize::from(
             end_pts_of_contours
                 .last()
                 .ok_or("Missing points in glyph contour")?
                 + 1,
-        )?;
+        );
 
         let mut flags = vec![];
         while flags.len() < num_of_points {

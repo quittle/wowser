@@ -5,8 +5,7 @@
     unused_imports,
     clippy::chunks_exact_to_as_chunks,
     clippy::manual_is_multiple_of,
-    clippy::to_string_trait_impl,
-    clippy::unnecessary_fallible_conversions
+    clippy::to_string_trait_impl
 )]
 
 extern crate wowser_glfw;

@@ -115,9 +115,7 @@ impl From<LogLevel> for u8 {
 
 impl PartialOrd for LogLevel {
     fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        let a: u8 = (*self).into();
-        let b: u8 = (*other).into();
-        a.partial_cmp(&b)
+        Some(self.cmp(other))
     }
 }
 

@@ -220,6 +220,6 @@ mod tests {
             u8_to_str([0xc0].as_ref()).expect_err(""),
             "invalid utf-8 sequence of 1 bytes from index 0 - Original String<�>"
         );
-        assert_eq!(u8_to_str([b'a'].as_ref()).expect(""), "a");
+        assert_eq!(u8_to_str(b"a").expect(""), "a");
     }
 }

@@ -132,7 +132,7 @@ impl Ord for LogLevel {
 /// Replace the location the logger writes to. Default value is `std::io::stdout()`
 pub fn set_logger_output(
     writer: Box<dyn Write + Send>,
-) -> Result<(), PoisonError<MutexGuard<'static, Box<(dyn Write + Send + 'static)>>>> {
+) -> Result<(), PoisonError<MutexGuard<'static, Box<dyn Write + Send + 'static>>>> {
     let mut output = LOG_OUTPUT.lock()?;
     *output = writer;
     Ok(())

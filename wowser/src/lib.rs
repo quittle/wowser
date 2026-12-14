@@ -5,7 +5,6 @@
     unused_assignments,
     unused_imports,
     unused_mut,
-    unused_parens,
     clippy::byte_char_slices,
     clippy::chunks_exact_to_as_chunks,
     clippy::get_first,

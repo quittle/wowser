@@ -7,8 +7,7 @@
     clippy::chunks_exact_to_as_chunks,
     clippy::manual_is_multiple_of,
     clippy::to_string_trait_impl,
-    clippy::unnecessary_fallible_conversions,
-    clippy::useless_nonzero_new_unchecked
+    clippy::unnecessary_fallible_conversions
 )]
 
 extern crate wowser_glfw;

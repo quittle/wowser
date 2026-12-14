@@ -5,7 +5,7 @@ use crate::util::{Executor, LRUCache, TaskToken};
 
 use super::{HttpRequest, HttpRequestError, HttpResult, Url};
 
-const NETWORK_REQUEST_CACHE_CAPACITY: NonZeroUsize = unsafe { NonZeroUsize::new_unchecked(100) };
+const NETWORK_REQUEST_CACHE_CAPACITY: NonZeroUsize = NonZeroUsize::new(100).unwrap();
 
 #[allow(clippy::type_complexity)]
 pub struct NetworkResourceManager {

@@ -33,7 +33,7 @@ impl RenderedCharacter {
             - if self.bitmap.is_empty() {0} else {1};
         let mut ret = String::with_capacity(capacity);
         for (index, byte) in self.bitmap.iter().enumerate() {
-            if index != 0 && index % (self.width as usize) == 0 {
+            if index != 0 && index.is_multiple_of(self.width as usize) {
                 ret.push('\n');
             }
             for bit in 0_u8..8 {

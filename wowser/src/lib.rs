@@ -9,7 +9,6 @@
     clippy::chunks_exact_to_as_chunks,
     clippy::get_first,
     clippy::manual_is_multiple_of,
-    clippy::manual_repeat_n,
     clippy::non_canonical_partial_ord_impl,
     clippy::question_mark,
     clippy::to_string_trait_impl,

@@ -316,7 +316,7 @@ fn parse_char(
     for row in nested_bitmap.iter().rev() {
         bitmap.extend(row);
         if row.len() < width_in_bytes {
-            bitmap.extend(iter::repeat(0_u8).take(d_width_x as usize - row.len()));
+            bitmap.extend(iter::repeat_n(0_u8, d_width_x as usize - row.len()));
         }
     }
     character.bitmap = Some(bitmap);

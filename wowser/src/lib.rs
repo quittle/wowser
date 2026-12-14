@@ -1,6 +1,5 @@
 #![allow(
     dead_code,
-    mismatched_lifetime_syntaxes,
     unreachable_code,
     unused_assignments,
     unused_imports,

@@ -12,7 +12,6 @@
     clippy::manual_repeat_n,
     clippy::non_canonical_partial_ord_impl,
     clippy::question_mark,
-    clippy::suspicious_open_options,
     clippy::to_string_trait_impl,
     clippy::unnecessary_fallible_conversions,
     clippy::useless_borrows_in_formatting,

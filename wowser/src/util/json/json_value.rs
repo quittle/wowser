@@ -135,9 +135,9 @@ impl JsonValue {
     }
 }
 
-impl ToString for JsonValue {
-    fn to_string(&self) -> String {
-        self.stringify()
+impl std::fmt::Display for JsonValue {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&self.stringify())
     }
 }
 

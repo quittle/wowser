@@ -77,9 +77,9 @@ impl JsValue {
     }
 }
 
-impl ToString for JsValue {
-    fn to_string(&self) -> String {
-        match self {
+impl std::fmt::Display for JsValue {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&match self {
             Self::Boolean(b) => b.to_string(),
             Self::Number(v) => v.to_string(),
             Self::String(v) => v.clone(),
@@ -94,7 +94,7 @@ impl ToString for JsValue {
                 }
             },
             Self::Object(_) => "[object Object]".to_string(),
-        }
+        })
     }
 }
 

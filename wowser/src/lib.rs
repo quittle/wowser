@@ -3,8 +3,7 @@
     unreachable_code,
     unused_assignments,
     unused_imports,
-    clippy::chunks_exact_to_as_chunks,
-    clippy::to_string_trait_impl
+    clippy::chunks_exact_to_as_chunks
 )]
 
 extern crate wowser_glfw;

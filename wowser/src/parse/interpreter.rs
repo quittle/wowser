@@ -18,7 +18,7 @@ pub trait Interpreter<'a, R: Rule> {
 pub fn extract_interpreter_children<'a, R: Rule>(
     node: &'a ASTNode<'a, R>,
     expected_rule: R,
-) -> &Vec<ASTNode<R>> {
+) -> &'a Vec<ASTNode<'a, R>> {
     let ASTNode { rule, children, .. } = node;
     assert_eq!(
         *rule, expected_rule,
@@ -32,7 +32,7 @@ pub fn extract_interpreter_n_children<'a, R: Rule>(
     node: &'a ASTNode<'a, R>,
     expected_rule: R,
     expected_children_length: usize,
-) -> &Vec<ASTNode<R>> {
+) -> &'a Vec<ASTNode<'a, R>> {
     let children = extract_interpreter_children(node, expected_rule);
     let actual_children_length = children.len();
     assert_eq!(
@@ -46,7 +46,7 @@ pub fn extract_interpreter_n_children<'a, R: Rule>(
 pub fn extract_interpreter_single_child<'a, R: Rule>(
     node: &'a ASTNode<'a, R>,
     expected_rule: R,
-) -> &ASTNode<R> {
+) -> &'a ASTNode<'a, R> {
     &extract_interpreter_n_children(node, expected_rule, 1)[0]
 }
 

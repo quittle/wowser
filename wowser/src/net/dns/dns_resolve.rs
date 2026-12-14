@@ -179,7 +179,7 @@ pub fn compute_domain(message: &[u8], offset: usize) -> Result<(String, usize), 
     }
 }
 
-fn proper_domain_name(domain_name: &str) -> Cow<str> {
+fn proper_domain_name(domain_name: &str) -> Cow<'_, str> {
     if domain_name.ends_with('.') {
         Cow::Borrowed(domain_name)
     } else {

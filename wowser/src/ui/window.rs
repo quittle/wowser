@@ -104,7 +104,7 @@ impl Window {
         Ok(())
     }
 
-    pub fn mutate(&mut self) -> WindowMutator {
+    pub fn mutate(&mut self) -> WindowMutator<'_> {
         WindowMutator { window: self }
     }
 

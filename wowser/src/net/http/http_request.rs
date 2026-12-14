@@ -50,7 +50,7 @@ enum Chunk<'a> {
 }
 
 /// Tries to parse bytes as chunk from an HTTP body with Transfer-Encoding set to "chunked".
-fn try_parse_chunk(bytes: &[u8]) -> Result<Chunk> {
+fn try_parse_chunk(bytes: &[u8]) -> Result<Chunk<'_>> {
     if let Some(end_of_length) = vec_find_subslice(bytes, SINGLE_NEWLINE_BYTES) {
         let chunk_len_hex_bytes = &bytes[..end_of_length];
         let chunk_len_hex = std::str::from_utf8(chunk_len_hex_bytes)?;

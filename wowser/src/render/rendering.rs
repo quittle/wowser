@@ -207,7 +207,7 @@ fn style_to_scene_r(
                 child_offset.y = last_child.y;
             }
 
-            let mut root_bounds = ret.first_mut().unwrap().mut_bounds();
+            let root_bounds = ret.first_mut().unwrap().mut_bounds();
             root_bounds.width += child_offset.x - base_child_offset.x;
             root_bounds.height = max_child_bottom + style_node.padding.bottom - root_bounds.top();
 

@@ -4,7 +4,6 @@
     unreachable_code,
     unused_assignments,
     unused_imports,
-    unused_mut,
     clippy::byte_char_slices,
     clippy::chunks_exact_to_as_chunks,
     clippy::manual_is_multiple_of,

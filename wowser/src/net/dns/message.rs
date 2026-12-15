@@ -235,8 +235,10 @@ pub struct DNSQuestion {
 #[derive(Debug)]
 pub struct DNSAnswer {
     pub domain_name: String,
+    #[allow(dead_code)]
     pub record_type: RecordType,
     pub class: RecordClass,
+    #[allow(dead_code)]
     pub ttl: i32,
     pub rdata: RecordData,
 }

@@ -4,7 +4,9 @@ pub enum Platform {
     Iso,
     Windows,
     Custom,
+    #[allow(dead_code)]
     UserDefined(u16),
+    #[allow(dead_code)]
     Unknown(u16),
 }
 

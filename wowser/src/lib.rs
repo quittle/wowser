@@ -1,5 +1,3 @@
-#![allow(unused_assignments)]
-
 extern crate wowser_glfw;
 
 /// See util::logging::log for more details

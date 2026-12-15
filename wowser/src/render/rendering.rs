@@ -119,9 +119,6 @@ fn style_to_scene_r(
 
                         root.mut_bounds().x = parent_left;
                         root.mut_bounds().y += text_node.font_size;
-
-                        child_offset.x = root.bounds().right();
-                        child_offset.y = root.bounds().y;
                     }
 
                     root.mut_bounds().width += text_node.bounds.width;

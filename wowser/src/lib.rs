@@ -1,10 +1,4 @@
-#![allow(
-    dead_code,
-    unreachable_code,
-    unused_assignments,
-    unused_imports,
-    clippy::chunks_exact_to_as_chunks
-)]
+#![allow(dead_code, unreachable_code, unused_assignments, unused_imports)]
 
 extern crate wowser_glfw;
 

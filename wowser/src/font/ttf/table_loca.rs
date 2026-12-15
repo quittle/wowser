@@ -18,14 +18,18 @@ impl TableLoca {
         let table = match format {
             head::IndexToLocationFormat::Short => TableLoca::Short(
                 bytes
-                    .chunks_exact(2)
-                    .map(|window| u16::from_be_bytes([window[0], window[1]]))
+                    .as_chunks::<2>()
+                    .0
+                    .iter()
+                    .map(|window| u16::from_be_bytes(*window))
                     .collect(),
             ),
             head::IndexToLocationFormat::Long => TableLoca::Long(
                 bytes
-                    .chunks_exact(4)
-                    .map(|window| u32::from_be_bytes([window[0], window[1], window[2], window[3]]))
+                    .as_chunks::<4>()
+                    .0
+                    .iter()
+                    .map(|window| u32::from_be_bytes(*window))
                     .collect(),
             ),
         };

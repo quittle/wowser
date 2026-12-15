@@ -28,8 +28,10 @@ impl GlyphSpecialization {
         let num_of_contours = usize::try_from(num_of_contours)?;
         let mut offset = num_of_contours * 2;
         let end_pts_of_contours: Vec<u16> = bytes[..num_of_contours * 2]
-            .chunks_exact(2)
-            .map(|chunk| u16::from_be_bytes([chunk[0], chunk[1]]))
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .map(|chunk| u16::from_be_bytes(*chunk))
             .collect();
         if end_pts_of_contours.len() != num_of_contours {
             return Err("Not enough bytes to read contours".into());

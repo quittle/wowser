@@ -145,7 +145,7 @@ impl Bitmap {
 fn parse_color_table(bytes: &[u8], bits_per_pixel: u16) -> Result<(Vec<Color>, usize), String> {
     let num_of_colors = 1 << bits_per_pixel;
     let mut colors = Vec::with_capacity(num_of_colors);
-    for pixel in bytes.chunks_exact(4) {
+    for pixel in bytes.as_chunks::<4>().0 {
         colors.push(Color {
             b: pixel[0],
             g: pixel[1],

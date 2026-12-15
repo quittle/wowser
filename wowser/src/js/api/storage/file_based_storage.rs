@@ -129,6 +129,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg_attr(miri, ignore)]
     fn test_serialization() -> Result<(), StorageError> {
         let file = test_file(function_name!());
         assert!(!file.exists());

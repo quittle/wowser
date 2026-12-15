@@ -313,6 +313,7 @@ mod tests {
 
     /// This test doesn't check if it rendered successfully but mostly verifies bounds checks are successful.
     #[test]
+    #[cfg_attr(miri, ignore)]
     pub fn test_draw_pixels_bounds() {
         lock_for_ui_threads(|| {
             startup::start();

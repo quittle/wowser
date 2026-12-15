@@ -434,6 +434,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg_attr(miri, ignore)]
     fn test_dns_resolve() {
         let test_resolve = |domain| {
             let result = resolve_domain_name_to_ip(domain);

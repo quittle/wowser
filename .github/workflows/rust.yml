@@ -51,3 +51,42 @@ jobs:
         run: cargo fmt --all -- --check
       - name: Generate Docs
         run: RUSTDOCFLAGS="-Dwarnings" cargo doc --all
+
+  miri:
+    name: miri (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: js
+            filters: 'js::'
+          - name: util
+            filters: 'util::'
+          - name: net-render
+            filters: 'net:: render::'
+          - name: rest
+            filters: 'css:: html:: font:: garbage_collector:: image:: math_parse:: browser:: ui::'
+
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install \
+            clang \
+            cmake \
+            libx11-dev \
+            libxrandr-dev \
+            libxinerama-dev \
+            libxcursor-dev \
+            libxi-dev \
+            mesa-common-dev \
+            pkg-config \
+            libssl-dev \
+            libgl1-mesa-dev
+      - name: Install Miri
+        run: rustup toolchain install nightly-2026-12-14 --component miri --component rust-src
+      - name: Test with Miri
+        run: cargo +nightly-2026-12-14 miri test --release -p wowser --lib -- ${{ matrix.filters }}

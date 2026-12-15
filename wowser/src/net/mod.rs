@@ -22,6 +22,7 @@ mod tests {
     use super::*;
 
     #[test]
+    #[cfg_attr(miri, ignore)]
     pub fn head_example_com() {
         let request = HttpRequest::new(Url::new(
             UrlProtocol::Http,
@@ -38,6 +39,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg_attr(miri, ignore)]
     pub fn get_example_com() {
         let request = HttpRequest::new(Url::new(
             UrlProtocol::Http,

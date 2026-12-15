@@ -279,6 +279,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg_attr(miri, ignore)]
     fn test_blank_render() {
         screenshot_test(function_name!(), |_window| {
             // Default test
@@ -286,6 +287,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg_attr(miri, ignore)]
     fn test_minimal_html() {
         screenshot_test(function_name!(), |window| {
             // Currently buggy because it doesn't render a white background by default
@@ -294,6 +296,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg_attr(miri, ignore)]
     fn test_layout() {
         let html = r#"
             <html>

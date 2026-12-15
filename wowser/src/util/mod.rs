@@ -27,9 +27,11 @@ pub use hasher::*;
 pub use json::*;
 pub use lru_cache::*;
 pub use number::*;
+#[allow(unused_imports)]
 pub use reflection::*;
 pub use roots::*;
 pub use string::*;
+#[allow(unused_imports)]
 pub use test::*;
 pub use vec::*;
 pub use vec_dequeue_ext::*;

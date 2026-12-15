@@ -3,10 +3,15 @@ use crate::font::{FWord, FontError};
 use super::GlyphSpecialization;
 
 pub struct Glyph {
+    #[allow(dead_code)]
     pub num_of_contours: i16,
+    #[allow(dead_code)]
     pub x_min: FWord,
+    #[allow(dead_code)]
     pub y_min: FWord,
+    #[allow(dead_code)]
     pub x_max: FWord,
+    #[allow(dead_code)]
     pub y_max: FWord,
     pub glyph_specialization: GlyphSpecialization,
 }

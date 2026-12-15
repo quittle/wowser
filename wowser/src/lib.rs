@@ -1,4 +1,4 @@
-#![allow(dead_code, unreachable_code, unused_assignments, unused_imports)]
+#![allow(unreachable_code, unused_assignments, unused_imports)]
 
 extern crate wowser_glfw;
 

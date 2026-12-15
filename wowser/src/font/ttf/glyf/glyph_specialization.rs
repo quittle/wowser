@@ -6,11 +6,17 @@ use crate::font::FontError;
 pub enum GlyphSpecialization {
     Complex,
     Simple {
+        #[allow(dead_code)]
         end_pts_of_contours: Vec<u16>,
+        #[allow(dead_code)]
         instruction_length: u16,
+        #[allow(dead_code)]
         instructions: Vec<u8>,
+        #[allow(dead_code)]
         flags: Vec<Flag>,
+        #[allow(dead_code)]
         x_coordinates: Vec<GlyfCoordinate>,
+        #[allow(dead_code)]
         y_coordinates: Vec<GlyfCoordinate>,
     },
 }

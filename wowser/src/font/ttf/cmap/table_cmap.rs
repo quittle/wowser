@@ -2,7 +2,9 @@ use super::{EncodingRecord, Platform};
 use crate::font::FontError;
 
 pub struct TableCmap {
+    #[allow(dead_code)]
     pub version: u16,
+    #[allow(dead_code)]
     pub records: Vec<EncodingRecord>,
 }
 

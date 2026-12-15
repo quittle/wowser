@@ -1,7 +1,6 @@
 use crate::{from_err, util::StringError};
 use std::{
     array::TryFromSliceError,
-    convert::Infallible,
     error::Error,
     num::{ParseFloatError, ParseIntError, TryFromIntError},
     str::Utf8Error,
@@ -36,7 +35,6 @@ from_err!(FontError, std::io::Error);
 from_err!(FontError, Utf8Error);
 from_err!(FontError, TryFromSliceError);
 from_err!(FontError, TryFromIntError);
-from_err!(FontError, Infallible);
 
 impl Error for FontError {
     fn source(&self) -> Option<&(dyn Error + 'static)> {
